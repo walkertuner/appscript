@@ -45,6 +45,9 @@
     "https://maps.googleapis.com/",
     "https://script.google.com/"
   ],
+  "executionApi": {
+    "access": "ANYONE"
+  },
   "addOns": {
     "common": {
       "name": "🎹 Railsback",

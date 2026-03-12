@@ -112,6 +112,31 @@ function gmailContactQuery(event) {
   return query;
 }
 
+function getScriptProperties() {
+  return PropertiesService.getScriptProperties().getProperties();
+}
+
+function listSheets() {
+  const sheetId = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
+  if (!sheetId) return { error: "No SHEET_ID property" };
+  const ss = SpreadsheetApp.openById(sheetId);
+  return ss.getSheets().map(s => ({
+    name: s.getName(),
+    rows: s.getLastRow(),
+    cols: s.getLastColumn(),
+  }));
+}
+
+function readSheet(name) {
+  const sheetId = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
+  const ss = SpreadsheetApp.openById(sheetId);
+  const sheet = ss.getSheetByName(name);
+  if (!sheet) return { error: "Sheet not found: " + name };
+  return sheet.getDataRange().getValues().map(row =>
+    row.map(cell => cell instanceof Date ? cell.toISOString() : cell)
+  );
+}
+
 function setScriptProperties(props) {
   PropertiesService.getScriptProperties().setProperties(props);
   return PropertiesService.getScriptProperties().getProperties();
