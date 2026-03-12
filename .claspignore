@@ -1,0 +1,8 @@
+# Ignore everything
+**
+
+# But allow only the files you want to push
+!appsscript.json
+!*.js
+!*.gs
+!*.html

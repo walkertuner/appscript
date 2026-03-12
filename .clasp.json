@@ -1,0 +1,16 @@
+{
+  "scriptId": "1Upmb_qdAiVNd7wZpgmbEYIkRtn_jEeq6VhFXv319sqnXoLqvaaGTrsjc",
+  "rootDir": "src",
+  "scriptExtensions": [
+    ".js",
+    ".gs"
+  ],
+  "htmlExtensions": [
+    ".html"
+  ],
+  "jsonExtensions": [
+    ".json"
+  ],
+  "filePushOrder": ["src/Railsback.js"],
+  "skipSubdirectories": false
+}

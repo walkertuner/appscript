@@ -1,0 +1,82 @@
+{
+  "timeZone": "America/Chicago",
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      {
+        "userSymbol": "Calendar",
+        "serviceId": "calendar",
+        "version": "v3"
+      },
+      {
+        "userSymbol": "People",
+        "serviceId": "peopleapi",
+        "version": "v1"
+      },
+      {
+        "userSymbol": "Gmail",
+        "version": "v1",
+        "serviceId": "gmail"
+      }
+    ]
+  },
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/calendar",
+    "https://www.googleapis.com/auth/calendar.readonly",
+    "https://www.googleapis.com/auth/calendar.events",
+    "https://www.googleapis.com/auth/calendar.addons.execute",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.read",
+    "https://www.googleapis.com/auth/calendar.addons.current.event.write",
+    "https://www.googleapis.com/auth/contacts",
+    "https://www.googleapis.com/auth/drive.readonly",
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/script.locale",
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.google.com/calendar/feeds"
+  ],
+  "urlFetchWhitelist": [
+    "https://diligent-mallard-271.convex.site/",
+    "https://courteous-eel-533.convex.site/",
+    "https://maps.googleapis.com/",
+    "https://script.google.com/"
+  ],
+  "addOns": {
+    "common": {
+      "name": "🎹 Railsback",
+      "logoUrl": "https://drive.google.com/uc?export=view&id=1VJL4de7tcVfYl3em1ITiWS_mpZqqU_8-",
+      "layoutProperties": {
+        "primaryColor": "#4285F4",
+        "secondaryColor": "#4285F4"
+      },
+      "homepageTrigger": {
+        "runFunction": "Railsback.UI.onHomepage",
+        "enabled": true
+      }
+    },
+    "gmail": {
+      "contextualTriggers": [
+        {
+          "unconditional": {},
+          "onTriggerFunction": "Railsback.UI.appEntry"
+        }
+      ]
+    },
+    "calendar": {
+      "currentEventAccess": "READ_WRITE",
+      "eventOpenTrigger": {
+        "runFunction": "Railsback.UI.appEntry"
+      }
+    },
+    "sheets": {
+      "homepageTrigger": {
+        "runFunction": "Railsback.UI.appEntry",
+        "enabled": true
+      }
+    }
+  }
+}
